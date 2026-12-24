@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Morning briefing</title><style>
+body{--pb-bg:#ffffff;--pb-fg:#171717;--pb-card:#f8fafc;--pb-card-fg:#171717;--pb-muted:#64748b;--pb-border:#e2e8f0;--pb-sec:#f1f5f9;--pb-sec-fg:#0f172a;--pb-acc:#e2e8f0;--pb-acc-fg:#0f172a;--pb-pri:#0f766e;--pb-ok-bg:#e6f4f1;--pb-warn-bg:#fef3c7;--pb-warn-fg:#b45309;--pb-err-bg:#fee2e2;--pb-err:#dc2626}
+@media (prefers-color-scheme:dark){body{--pb-bg:#0f1419;--pb-fg:#e7eef5;--pb-card:#161e27;--pb-card-fg:#e7eef5;--pb-muted:#94a3b8;--pb-border:#263241;--pb-sec:#1e2936;--pb-sec-fg:#e2e8f0;--pb-acc:#283647;--pb-acc-fg:#f8fafc;--pb-pri:#2dd4bf;--pb-ok-bg:#123331;--pb-warn-bg:#382810;--pb-warn-fg:#fbbf24;--pb-err-bg:#3b181d;--pb-err:#f87171}}
+html,body{margin:0;padding:0;background:var(--background,var(--pb-bg));color:var(--foreground,var(--pb-fg));font:14.5px/1.5 var(--font-sans,system-ui,-apple-system,sans-serif);overflow-wrap:anywhere}
+[hidden]{display:none!important}
+.pb-kicker{display:block;font-size:.8rem;color:var(--muted-foreground,var(--pb-muted));letter-spacing:.02em;margin-bottom:.15rem}
+h1{font-size:1.35rem;margin:0 0 .7rem;font-weight:700}
+h2{font-size:.95rem;text-transform:uppercase;letter-spacing:.04em;color:var(--muted-foreground,var(--pb-muted));margin:0 0 .55rem;font-weight:600}
+.pb-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:.55rem;margin-bottom:.85rem}
+.pb-kpi{background:var(--card,var(--pb-card));border:1px solid var(--border,var(--pb-border));border-radius:var(--radius,8px);padding:12px 14px}
+.pb-kpi-hi{border-color:var(--primary,var(--pb-pri))}
+.pb-kpi-alert{border-color:var(--destructive,var(--pb-err))}
+.pb-kpi-n{display:block;font-size:1.4rem;font-weight:700;line-height:1.15}
+.pb-kpi-l{display:block;font-size:.78rem;color:var(--muted-foreground,var(--pb-muted));margin-top:.15rem}
+.pb-bar{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem;margin:.25rem 0 .35rem}
+.pb-bar progress{flex:1 1 7rem;height:.45rem;accent-color:var(--primary,var(--pb-pri))}
+.pb-hint{font-size:.78rem;color:var(--muted-foreground,var(--pb-muted));margin:0 0 .85rem}
+.pb-btn,.pb-bar button{background:var(--secondary,var(--pb-sec));color:var(--secondary-foreground,var(--pb-sec-fg));border:1px solid var(--border,var(--pb-border));border-radius:var(--radius,6px);padding:.3rem .6rem;font:inherit;font-size:.8rem;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:.3rem}
+.pb-btn:hover,.pb-bar button:hover,.pb-bar button[aria-pressed="true"]{background:var(--accent,var(--pb-acc));color:var(--accent-foreground,var(--pb-acc-fg))}
+.pb-btn-link{color:var(--primary,var(--pb-pri));border-color:var(--border,var(--pb-border))}
+.pb-status{font-size:.8rem;color:var(--primary,var(--pb-pri))}
+.pb-sec{margin:1.15rem 0}
+.pb-card{background:var(--card,var(--pb-card));color:var(--card-foreground,var(--pb-card-fg));border:1px solid var(--border,var(--pb-border));border-radius:var(--radius,8px);padding:16px;margin:.55rem 0}
+.pb-card-stalled{border-inline-start:4px solid var(--destructive,var(--pb-err))}
+.pb-title{display:flex;align-items:flex-start;gap:.55rem;font-weight:650;font-size:.98rem;cursor:pointer}
+.pb-title input,.pb-plan-row input{margin-top:.22rem;accent-color:var(--primary,var(--pb-pri))}
+.pb-meta{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem;margin:.4rem 0 .5rem}
+.pb-pill{display:inline-block;padding:.1rem .48rem;border-radius:999px;font-weight:600;font-size:.73rem}
+.pb-bot{background:var(--secondary,var(--pb-sec));color:var(--secondary-foreground,var(--pb-sec-fg))}
+.pb-env{background:var(--accent,var(--pb-acc));color:var(--accent-foreground,var(--pb-acc-fg))}
+.pb-ok{background:var(--secondary,var(--pb-ok-bg));color:var(--primary,var(--pb-pri))}
+.pb-warn{background:var(--muted,var(--pb-warn-bg));color:var(--pb-warn-fg)}
+.pb-err{background:var(--muted,var(--pb-err-bg));color:var(--destructive,var(--pb-err))}
+.pb-muted{background:var(--muted,var(--pb-sec));color:var(--muted-foreground,var(--pb-muted))}
+.pb-age{font-size:.78rem;color:var(--muted-foreground,var(--pb-muted))}
+.pb-q{margin:.25rem 0 .35rem;font-size:.94rem;font-weight:500}
+.pb-rec{margin:.2rem 0;font-size:.87rem}
+.pb-note-line{margin:.25rem 0 0;font-size:.84rem;color:var(--muted-foreground,var(--pb-muted))}
+.pb-actions{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.65rem}
+.pb-empty{font-size:.88rem;color:var(--muted-foreground,var(--pb-muted));margin:.2rem 0}
+.pb-plan-list{list-style:none;margin:0;padding:0;background:var(--card,var(--pb-card));border:1px solid var(--border,var(--pb-border));border-radius:var(--radius,8px)}
+.pb-plan-row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.5rem;padding:10px 14px;border-top:1px solid var(--border,var(--pb-border))}
+.pb-plan-row:first-child{border-top:none}
+.pb-plan-row label{display:flex;align-items:center;gap:.5rem;font-weight:500;cursor:pointer}
+.pb-plan-meta{font-size:.8rem;color:var(--muted-foreground,var(--pb-muted))}
+.pb-details{margin:.75rem 0;border:1px solid var(--border,var(--pb-border));border-radius:var(--radius,8px);padding:12px 16px;background:var(--card,var(--pb-card))}
+.pb-details summary{font-weight:600;cursor:pointer;font-size:.88rem}
+.pb-list{margin:.45rem 0 0;padding-left:1.1rem;font-size:.86rem}
+.pb-list li{margin:.3rem 0}
+.pb-fallback{width:100%;min-height:4.5rem;margin:.4rem 0 .8rem;padding:.5rem;border:1px solid var(--border,var(--pb-border));border-radius:var(--radius,6px);background:var(--card,var(--pb-card));color:var(--foreground,var(--pb-fg));font:12px/1.4 var(--font-mono,ui-monospace,monospace);box-sizing:border-box}
+</style></head><body><small class="pb-kicker">PaperBoy · Thu, 24 Dec 2026</small><h1>Morning briefing</h1><div class="pb-kpis"><div class="pb-kpi pb-kpi-hi"><span class="pb-kpi-n">2</span><span class="pb-kpi-l">Needs decision</span></div><div class="pb-kpi pb-kpi-alert"><span class="pb-kpi-n">1</span><span class="pb-kpi-l">Stalled &gt;4h</span></div><div class="pb-kpi"><span class="pb-kpi-n">2</span><span class="pb-kpi-l">PRs &amp; clean branches</span></div><div class="pb-kpi"><span class="pb-kpi-n">1</span><span class="pb-kpi-l">Resolved overnight</span></div></div><div class="pb-bar"><progress aria-label="Checked"></progress>
+<button id="hide" type="button" aria-pressed="false">Hide checked</button>
+<button id="done" type="button" aria-pressed="false">Checked only</button>
+<button id="copy" type="button">Copy done list for PaperBoy</button>
+<span id="copy-status" class="pb-status" aria-live="polite"></span></div>
+<p id="storage-hint" class="pb-hint">Ticks stay in this view while open — paste your copied done list to PaperBoy to keep them dismissed until new activity.</p>
+<textarea id="copy-fallback" class="pb-fallback" hidden readonly aria-label="Copy text manually"></textarea><main><section class="pb-sec"><h2>Stalled after your reply</h2><article class="pb-card pb-card-stalled"><div class="pb-card-top"><label class="pb-title"><input type="checkbox" class="pb-chk" data-copy="item:local:12 | 3 | Restart staging worker after approval"><span>Restart staging worker after approval</span></label></div><div class="pb-meta"><span class="pb-pill pb-bot">OpsBot</span><span class="pb-pill pb-ok">Verified live</span><span class="pb-age">6h ago</span></div><p class="pb-note-line">You replied 6h ago and OpsBot has not followed up since.</p></article></section><section class="pb-sec"><h2>Needs your decision</h2><article class="pb-card"><div class="pb-card-top"><label class="pb-title"><input type="checkbox" class="pb-chk" data-copy="chat:local:docs-sync-1 | 1798088400 | API reference sync after CLI flag rename"><span>API reference sync after CLI flag rename</span></label></div><div class="pb-meta"><span class="pb-pill pb-bot">DocsBot</span><span class="pb-pill pb-muted">Chat snapshot</span><span class="pb-age">2h ago</span></div><p class="pb-q">Open a PR updating the API reference for the new CLI flags?</p><p class="pb-rec"><strong>Suggested:</strong> Review diff before opening PR.</p><p class="pb-note-line">Agent paused waiting for your go-ahead in workspace docs-site.</p><div class="pb-actions"><button type="button" class="pb-btn pb-copy-one" data-copy-text="reply open DocsBot">Copy “reply open DocsBot”</button><button type="button" class="pb-btn pb-copy-one" data-copy-text="orca bot chats open docs-sync-1 --bot bot-docs --focus">Copy open command</button></div></article><article class="pb-card"><div class="pb-card-top"><label class="pb-title"><input type="checkbox" class="pb-chk" data-copy="item:local:14 | 5 | Ship v2.4 web release"><span>Ship v2.4 web release</span></label></div><div class="pb-meta"><span class="pb-pill pb-bot">ReleaseBot</span><span class="pb-pill pb-ok">Verified live</span><span class="pb-age">1h ago</span></div><p class="pb-q">Approve production deploy now that CI is green?</p><p class="pb-rec"><strong>Suggested:</strong> Approve deploy</p><p class="pb-note-line">PR example-org/web-app#42 is open · All 3 CI checks passing.</p><div class="pb-actions"><a class="pb-btn pb-btn-link" rel="noopener noreferrer" href="https://github.com/example-org/web-app/pull/42">Open PR #42</a><button type="button" class="pb-btn pb-copy-one" data-copy-text="reply open ReleaseBot">Copy “reply open ReleaseBot”</button></div></article></section><section class="pb-sec"><h2>Pull requests &amp; branches</h2><article class="pb-card"><div class="pb-card-top"><label class="pb-title"><input type="checkbox" class="pb-chk" data-copy="pr:example-org/web-app#42 | 1798092000 | Add rate-limit headers to public API"><span>Add rate-limit headers to public API</span></label></div><div class="pb-meta"><span class="pb-pill pb-bot">example-org/web-app #42</span><span class="pb-pill pb-ok">All 3 CI checks passing</span><span class="pb-age">1h ago</span></div><div class="pb-actions"><a class="pb-btn pb-btn-link" rel="noopener noreferrer" href="https://github.com/example-org/web-app/pull/42">Open PR #42</a></div></article><details class="pb-details" open><summary>Active git worktrees (2 · 1 clean with no unmerged commits)</summary><ul class="pb-list"><li><span class="pb-pill pb-ok">Clean · no unmerged commits</span> <strong>web-app</strong> <code>fix/header-cache</code></li><li><span class="pb-pill pb-muted">Unmerged local branch</span> <strong>docs-site</strong> <code>feat/cli-flags</code></li></ul></details></section><section class="pb-sec"><h2>Coming up (2)</h2><ul class="pb-plan-list"><li class="pb-plan-row"><label><input type="checkbox" class="pb-chk" data-copy="item:local:18 | 1 | Weekly dependency &amp; security digest"><span>Weekly dependency &amp; security digest</span></label><span class="pb-plan-meta">SecurityBot · Wakes 28 Dec 09:00</span></li><li class="pb-plan-row"><label><input type="checkbox" class="pb-chk" data-copy="item:local:19 | 1 | Monthly cloud spend review"><span>Monthly cloud spend review</span></label><span class="pb-plan-meta">OpsBot · Wakes 01 Jan 08:00</span></li></ul></section><section class="pb-sec"><h2>Resolved since yesterday</h2><ul class="pb-list"><li><span class="pb-pill pb-ok">Closed or merged</span> <span>Rotate staging webhook</span></li><li><span class="pb-pill pb-muted">Dismissed</span> <span>Check design tokens sync</span></li></ul></section><details class="pb-details"><summary>Verification &amp; coverage notes (2)</summary><ul class="pb-list"><li>private-org/* — known source gap (exit unavailable)</li><li>chat-preview:local — 1 active chat hit Orca&#x27;s 200-char lastSaid preview cap</li></ul></details></main><script>
+const key="paperboy_done_items_v2",boxes=[...document.querySelectorAll(".pb-chk")];
+let saved={},filter="all",canStore=false;
+try{localStorage.setItem("__pb_t","1");localStorage.removeItem("__pb_t");canStore=true;saved=JSON.parse(localStorage.getItem(key)||"{}")||{}}catch{}
+const id=x=>x.dataset.copy.split(" | ")[0],ver=x=>x.dataset.copy.split(" | ")[1];
+function refresh(){
+  boxes.forEach(x=>{const row=x.closest("article,li");if(row)row.hidden=filter==="done"?!x.checked:filter==="hide"&&x.checked});
+  document.querySelector("progress").value=boxes.filter(x=>x.checked).length/(boxes.length||1);
+  for(const m of["hide","done"])document.getElementById(m).setAttribute("aria-pressed",String(filter===m));
+}
+boxes.forEach(x=>{x.checked=canStore&&ver(x)!=="unknown"&&saved[id(x)]===ver(x);x.onchange=()=>{
+  if(canStore){if(x.checked&&ver(x)!=="unknown")saved[id(x)]=ver(x);else delete saved[id(x)];
+    try{localStorage.setItem(key,JSON.stringify(saved))}catch{}}
+  refresh();
+}});
+for(const mode of["hide","done"])document.getElementById(mode).onclick=()=>{filter=filter===mode?"all":mode;refresh()};
+async function copyText(text,label){
+  const st=document.getElementById("copy-status"),fb=document.getElementById("copy-fallback");
+  fb.hidden=true;
+  try{await navigator.clipboard.writeText(text);st.textContent=label;return true}catch{}
+  fb.value=text;fb.hidden=false;fb.focus();fb.select();
+  let ok=false;try{ok=Boolean(document.execCommand("copy"))}catch{}
+  if(ok){fb.hidden=true;st.textContent=label;return true}
+  st.textContent="Select and copy from the box below.";return false;
+}
+document.getElementById("copy").onclick=()=>{
+  const lines=boxes.filter(x=>x.checked).map(x=>x.dataset.copy);
+  if(!lines.length){document.getElementById("copy-status").textContent="Check items first.";return}
+  copyText(lines.join("\n"),"Copied "+lines.length+" line(s) — paste to PaperBoy to save.");
+};
+document.querySelectorAll(".pb-copy-one").forEach(btn=>{
+  btn.onclick=()=>copyText(btn.dataset.copyText,"Copied command.");
+});
+refresh()</script></body></html>
