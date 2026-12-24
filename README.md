@@ -6,7 +6,7 @@ A shareable [Orca](https://github.com/stablyai/orca) bot package for **PaperBoy*
 
 Every weekday morning (or on demand), **PaperBoy** scans your local Orca bots, open items, blocked agents, active chats, pull requests, workspaces, and live terminals — plus any paired remote Orca environments you approve on first run — verifies every blocker live against GitHub and Git, and delivers a **human-first, Orca-theme-aware inline HTML dashboard (`::orca-visual`)** alongside a concise plain-English decision list.
 
-> **Orca Share Link:** *(Pending — link will be added here once published via Orca Settings → Share.)*
+> **Orca Share Link:** https://share.orca.dev/bots/share/c39fcd5df190408087d62226ff4d6b55
 
 ## What is included
 
@@ -62,7 +62,11 @@ Every skill in `skills/*/SKILL.md` is self-contained and works immediately even 
 
 ### Option 1: Install via Orca Share Link
 
-Once the Orca Cloud share link is published above, open Orca → **+** → **New bot** → **From a link…** and paste the share link.
+Open Orca → **+** → **New bot** → **From a link…** and paste:
+
+```text
+https://share.orca.dev/bots/share/c39fcd5df190408087d62226ff4d6b55
+```
 
 ### Option 2: Import from a local clone
 
